@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CfE Advanced Higher Physics — Unit 2 Playbook (Topics 1–3)</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --panel: #111827;
+    --panel-2: #172033;
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --gold: #f5b942;
+    --emerald: #10b981;
+    --cyan: #38bdf8;
+    --rose: #fb7185;
+    --border: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #132238 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(9, 13, 22, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; letter-spacing: 0.02em; }
+  .brand .badge {
+    background: linear-gradient(135deg, var(--gold), var(--emerald));
+    color: #090d16; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 800;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  nav button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    padding: 0.4rem 0.75rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.85rem; transition: 0.2s;
+  }
+  nav button:hover, nav button.active {
+    background: var(--gold); color: #090d16; border-color: var(--gold); font-weight: 700;
+  }
+  main { max-width: 1160px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.25rem; align-items: center;
+    background: linear-gradient(135deg, rgba(245,185,66,0.12), rgba(16,185,129,0.08));
+    border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.75rem;
+  }
+  .hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero p { color: var(--muted); font-size: 0.98rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.85rem; text-align: center;
+  }
+  .kpi strong { display: block; font-size: 1.35rem; color: var(--gold); }
+  .kpi span { font-size: 0.75rem; color: var(--muted); }
+  .topic-section { display: none; animation: fadeIn 0.35s ease; }
+  .topic-section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;
+  }
+  .section-head h2 { font-size: 1.5rem; color: var(--gold); }
+  .pill { font-size: 0.78rem; color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); padding: 0.15rem 0.6rem; border-radius: 999px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 1rem; padding: 1.15rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .card h3 { font-size: 1.08rem; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; }
+  .eq {
+    background: var(--panel-2); border-left: 3px solid var(--gold); padding: 0.55rem 0.8rem;
+    border-radius: 0.5rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; color: #fef3c7;
+  }
+  .bullets { list-style: none; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+  .bullets li::before { content: "▸ "; color: var(--emerald); font-weight: bold; }
+  canvas {
+    width: 100%; height: 240px; background: #060911; border-radius: 0.75rem; border: 1px solid var(--border);
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; font-size: 0.82rem; color: var(--muted); }
+  .controls label { display: flex; align-items: center; gap: 0.35rem; background: var(--panel-2); padding: 0.25rem 0.55rem; border-radius: 0.45rem; }
+  .controls input[type="range"] { width: 95px; accent-color: var(--gold); }
+  .btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    padding: 0.38rem 0.75rem; border-radius: 0.45rem; cursor: pointer; font-size: 0.82rem;
+  }
+  .btn.emerald { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: #a7f3d0; font-weight: 600; }
+  .tutor-box {
+    background: rgba(56,189,248,0.08); border: 1px dashed rgba(56,189,248,0.45);
+    border-radius: 0.75rem; padding: 0.75rem; font-size: 0.88rem;
+  }
+  .tutor-box strong { color: var(--cyan); }
+  .qa-item {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 0.85rem;
+    padding: 0.9rem 1rem; margin-bottom: 0.65rem;
+  }
+  .qa-q { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.45rem; }
+  .qa-ans { display: none; color: var(--emerald); font-size: 0.88rem; padding-top: 0.45rem; border-top: 1px solid var(--border); }
+  .qa-ans.show { display: block; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.65rem; }
+  .gloss { background: var(--panel); border: 1px solid var(--border); border-radius: 0.7rem; padding: 0.75rem; font-size: 0.86rem; }
+  .gloss strong { color: var(--gold); display: block; margin-bottom: 0.2rem; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>AH Physics Playbook</span>
+    <span class="badge">CfE Unit 2 · Topics 1–3</span>
+  </div>
+  <nav id="nav">
+    <button class="active" data-tab="t1">Topic 1: Quantum Theory</button>
+    <button data-tab="t2">Topic 2: Wave-Particle Duality</button>
+    <button data-tab="t3">Topic 3: Magnetic Fields & Space</button>
+    <button data-tab="bank">Worked Examples & Tests</button>
+    <button data-tab="glossary">Glossary & Data</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Animated Tutor Playbook: Quanta &amp; Waves</h1>
+      <p>Built for teaching Scottish CfE Advanced Higher Physics (SCHOLAR Unit 2) with live canvas simulations, zero walls of text, and complete coverage of Topics 1–3.</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><strong>3</strong><span>Core Topics</span></div>
+      <div class="kpi"><strong>6</strong><span>Live Sims</span></div>
+      <div class="kpi"><strong>100%</strong><span>Quizzes &amp; Tests</span></div>
+    </div>
+  </section>
+
+  <!-- TOPIC 1 -->
+  <section id="t1" class="topic-section active">
+    <div class="section-head">
+      <h2>Topic 1: Introduction to Quantum Theory</h2>
+      <span class="pill">Bohr · Spectra · Black Body · QM · Uncertainty</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1.2.1 Bohr Standing-Wave Orbit <span class="pill">mvr = nh/2π</span></h3>
+        <div class="eq">L = mvr = nh / (2π) = nħ &nbsp;|&nbsp; nλ = 2πr</div>
+        <canvas id="bohrCanvas"></canvas>
+        <div class="controls">
+          <label>Quantum n: <input type="range" id="bohrN" min="1" max="6" value="3" /><span id="bohrNVal">3</span></label>
+          <button class="btn" id="bohrToggle">Particle / Wave</button>
+        </div>
+        <div class="tutor-box"><strong>Tutor Hook:</strong> Classical charges radiate and spiral in. Standing electron waves wrap cleanly only when circumference = nλ, preventing radiation loss.</div>
+        <ul class="bullets">
+          <li>Plum pudding → Rutherford nucleus → Bohr quantised circular orbits (2D approximation).</li>
+          <li>Hydrogen-like ions (He⁺, Li²⁺) also fit; multi-electron atoms &amp; molecules (e.g. CO₂) fail Bohr.</li>
+          <li>Worked example check (n=2, v=1.09×10⁶ m/s): L = 2.11×10⁻³⁴ kg·m²·s⁻¹, λ = 6.68×10⁻¹⁰ m, r = 2.13×10⁻¹⁰ m.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>1.2.2 Atomic Line Spectra &amp; Transitions</h3>
+        <div class="eq">ΔE = E₂ − E₁ = hf = hc / λ</div>
+        <canvas id="spectraCanvas"></canvas>
+        <div class="controls">
+          <button class="btn emerald" onclick="triggerTransition('emit')">Emit Photon (n→lower)</button>
+          <button class="btn" onclick="triggerTransition('absorb')">Absorb Photon (lower→n)</button>
+        </div>
+        <div class="tutor-box"><strong>Tutor Hook:</strong> Discrete gaps = discrete lines. Jumping to n=1 gives UV (Lyman 91–122 nm); Balmer (365–656 nm) includes visible; Paschen (820–1875 nm) is IR.</div>
+        <ul class="bullets">
+          <li>Emission: drop to lower n releases photon. Absorption: exact ΔE photon promotes electron.</li>
+          <li>Bohr radii match maximum-probability peaks in 3D Schrödinger wave functions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1.2.3 Black Body &amp; UV Catastrophe</h3>
+        <div class="eq">Classical Rayleigh–Jeans → ∞ at high f &nbsp;|&nbsp; Planck (1900) fixes curve</div>
+        <canvas id="bbCanvas"></canvas>
+        <div class="controls">
+          <label>Temp T: <input type="range" id="bbTemp" min="3000" max="6500" step="250" value="5000" /><span id="bbTempVal">5000 K</span></label>
+          <label><input type="checkbox" id="bbClassical" checked /> Show UV Catastrophe</label>
+        </div>
+        <ul class="bullets">
+          <li>Furnace cavity &amp; stars approximate black bodies; peak shifts shorter λ (bluer) as T rises.</li>
+          <li>Einstein (1905) called quanta "wave packets" (photons), resolving Planck's energy packets.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>1.3–1.4 Quantum Mechanics &amp; Uncertainty</h3>
+        <div class="eq">Δx Δp ≥ h / (4π) &nbsp;&nbsp;|&nbsp;&nbsp; ΔE Δt ≥ h / (4π)</div>
+        <canvas id="hupCanvas"></canvas>
+        <div class="controls">
+          <label>Δx (localise): <input type="range" id="hupDx" min="15" max="95" value="45" /><span id="hupDxVal">45</span></label>
+        </div>
+        <ul class="bullets">
+          <li>Schrödinger wave function gives 3D probability density, not a pinpoint trajectory.</li>
+          <li>Prevents electrons collapsing into nucleus &amp; enables solar fusion / alpha tunnelling.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 2 -->
+  <section id="t2" class="topic-section">
+    <div class="section-head">
+      <h2>Topic 2: Wave-Particle Duality</h2>
+      <span class="pill">Photoelectric · Compton · de Broglie · Tunnelling</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>2.2.1 Photoelectric Effect</h3>
+        <div class="eq">hf = hf₀ + ½mₑvₑ² &nbsp;&nbsp;|&nbsp;&nbsp; E = hf = hc/λ</div>
+        <canvas id="peCanvas"></canvas>
+        <div class="controls">
+          <label>λ (nm): <input type="range" id="peLambda" min="200" max="700" value="280" /><span id="peLambdaVal">280 nm</span></label>
+          <label>Irradiance: <input type="range" id="peIrr" min="1" max="10" value="5" /><span id="peIrrVal">5</span></label>
+        </div>
+        <div class="tutor-box"><strong>SQA Trap:</strong> Higher irradiance = more photons/s (more current), NOT higher max KE. Below f₀ (work function), zero emission.</div>
+        <ul class="bullets">
+          <li>Vacuum tube + quartz window (glass blocks UV) + stopping potential measures max KE.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2.2.2 Compton Scattering &amp; Photon Momentum</h3>
+        <div class="eq">hf = hf' + E_k(recoil) &nbsp;|&nbsp; p = h/λ &nbsp;(λ' &gt; λ)</div>
+        <canvas id="comptonCanvas"></canvas>
+        <div class="controls">
+          <label>Scatter θ: <input type="range" id="compTheta" min="15" max="135" value="55" /><span id="compThetaVal">55°</span></label>
+        </div>
+        <ul class="bullets">
+          <li>X-ray photon hits graphite electron like snooker balls: loses energy, f' &lt; f, λ' increases.</li>
+          <li>Derived from E = mc² and E = hc/λ → p = h/λ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>2.3 de Broglie Diffraction &amp; Microscopes</h3>
+        <div class="eq">λ = h / p &nbsp;(non-relativistic &lt; 0.1c) &nbsp;|&nbsp; Aperture d ~ λ</div>
+        <canvas id="diffCanvas"></canvas>
+        <div class="controls">
+          <label>Aperture d/λ: <input type="range" id="diffRatio" min="0.5" max="6" step="0.25" value="1.0" /><span id="diffRatioVal">1.0</span></label>
+        </div>
+        <ul class="bullets">
+          <li>Davisson &amp; Germer + G.P. Thomson (1927) proved electron crystal diffraction (~10⁻¹⁰ m spacing).</li>
+          <li>Golf ball λ ≈ 2.76×10⁻³⁴ m (unobservable); EM λ ~10⁻¹⁰ m beats visible light (~10⁻⁷ m) resolution.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2.4 Quantum Tunnelling</h3>
+        <div class="eq">ψ overlaps barrier → finite transmission probability</div>
+        <canvas id="tunnelCanvas"></canvas>
+        <div class="controls">
+          <label>Barrier width: <input type="range" id="tunWidth" min="18" max="75" value="34" /><span id="tunWidthVal">34</span></label>
+          <button class="btn" id="tunMode">Toggle Classical / Quantum</button>
+        </div>
+        <ul class="bullets">
+          <li>Barrier stays intact; powers QTC pressure sensors, TFET transistors, alpha decay &amp; solar fusion.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 3 -->
+  <section id="t3" class="topic-section">
+    <div class="section-head">
+      <h2>Topic 3: Magnetic Fields &amp; Particles from Space</h2>
+      <span class="pill">Lorentz Force · Helical Motion · Van Allen · Solar Wind</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>3.2–3.4 Helical &amp; Circular Motion</h3>
+        <div class="eq">F = Bqv sinθ &nbsp;|&nbsp; r = mv sinθ / (qB) &nbsp;|&nbsp; d = 2πr / tanθ</div>
+        <canvas id="helixCanvas"></canvas>
+        <div class="controls">
+          <label>Angle θ: <input type="range" id="helixTheta" min="15" max="90" value="40" /><span id="helixThetaVal">40°</span></label>
+          <label>Charge: <select id="helixQ" class="btn"><option value="1">Proton (+e)</option><option value="-1">Electron (-e)</option></select></label>
+        </div>
+        <ul class="bullets">
+          <li>Right-hand rule (FBI: Force/Thumb, B/First, electron Current/Second); opposite sign flips F.</li>
+          <li>Magnetic force is perpendicular to v → zero work, constant speed, circular r = mv/(qB).</li>
+          <li>Parallel component v cosθ is unchanged → helix along B (θ = 90° gives pure circle).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3.4.1–3.5 Magnetosphere, Van Allen &amp; Solar Wind</h3>
+        <div class="eq">Corona plasma (1.5–10 keV, up to 900 km/s) → Heliosphere</div>
+        <canvas id="solarCanvas"></canvas>
+        <div class="controls">
+          <button class="btn emerald" id="flareBtn">Trigger CME / Solar Flare</button>
+        </div>
+        <ul class="bullets">
+          <li>No magnetic monopoles; field lines never cross; ferromagnetic domains; inclination &amp; declination.</li>
+          <li>Inner belt = heavier protons; outer belt = faster electrons. O → green aurora; N → pinkish-red.</li>
+          <li>Comet tails point away from Sun; CMEs drive geomagnetic storms; cosmic rays peak ~15–20 km altitude.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION BANK -->
+  <section id="bank" class="topic-section">
+    <div class="section-head">
+      <h2>Quizzes, End-of-Topic Tests &amp; Unit 2 Test Key</h2>
+      <span class="pill">Click any item to reveal verified answer</span>
+    </div>
+    <div class="filter-bar">
+      <button class="btn active" data-filter="all">All</button>
+      <button class="btn" data-filter="t1">Topic 1</button>
+      <button class="btn" data-filter="t2">Topic 2</button>
+      <button class="btn" data-filter="t3">Topic 3</button>
+      <button class="btn" data-filter="unit">End of Unit 2</button>
+    </div>
+    <div id="qaList"></div>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section id="glossary" class="topic-section">
+    <div class="section-head">
+      <h2>Data Sheet &amp; Key Glossary (Topics 1–3)</h2>
+      <span class="pill">SQA Constants</span>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="eq">g = 9.8 m/s² &nbsp;|&nbsp; mₑ = 9.11×10⁻³¹ kg &nbsp;|&nbsp; e = 1.6×10⁻¹⁹ C &nbsp;|&nbsp; h = 6.63×10⁻³⁴ J·s &nbsp;|&nbsp; c = 3.00×10⁸ m/s &nbsp;|&nbsp; v_sound = 340 m/s</div>
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+</main>
+
+<script>
+// Tabs
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// State for animations
+let t = 0, bohrWave = true, flareBoost = 0, tunQuantum = true, transitionPulse = null;
+
+function setupHiDPI(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return null;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function drawBohr() {
+  const c = document.getElementById('bohrCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const n = +document.getElementById('bohrN').value;
+  document.getElementById('bohrNVal').textContent = n;
+  const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.32;
+
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([5,5]); ctx.stroke(); ctx.setLineDash([]);
+
+  if (bohrWave) {
+    ctx.beginPath();
+    for (let a = 0; a <= Math.PI * 2 + 0.02; a += 0.02) {
+      const rr = r + 14 * Math.sin(n * a - t * 3);
+      const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+      a === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = '#f5b942'; ctx.lineWidth = 2.2; ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fillStyle = '#fb7185'; ctx.fill();
+  const ea = t * (1.8 / n);
+  ctx.beginPath(); ctx.arc(cx + r * Math.cos(ea), cy + r * Math.sin(ea), 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#38bdf8'; ctx.fill();
+}
+
+window.triggerTransition = mode => { transitionPulse = { mode, p: 0 }; };
+function drawSpectra() {
+  const c = document.getElementById('spectraCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const levels = [h - 28, h - 76, h - 118, h - 148, h - 170];
+  levels.forEach((y, i) => {
+    ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y);
+    ctx.strokeStyle = i === 0 ? '#10b981' : 'rgba(238,242,255,0.35)'; ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace'; ctx.fillText(`n=${i+1}`, 24, y - 4);
+  });
+  const eY = levels[1] + (levels[2] - levels[1]) * (0.5 + 0.5 * Math.sin(t * 2));
+  ctx.beginPath(); ctx.arc(w * 0.55, eY, 7, 0, Math.PI * 2); ctx.fillStyle = '#f5b942'; ctx.fill();
+  if (transitionPulse) {
+    transitionPulse.p += 0.03;
+    const px = transitionPulse.mode === 'emit' ? w * 0.55 + transitionPulse.p * 120 : w * 0.85 - transitionPulse.p * 100;
+    const py = eY - Math.sin(transitionPulse.p * 18) * 10;
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
+    ctx.fillStyle = transitionPulse.mode === 'emit' ? '#10b981' : '#38bdf8'; ctx.fill();
+    if (transitionPulse.p >= 1) transitionPulse = null;
+  }
+  const barY = h - 14;
+  [[0.15, 0.25, '#a855f7'], [0.3, 0.55, '#10b981'], [0.6, 0.9, '#fb7185']].forEach(([a, b, col]) => {
+    ctx.fillStyle = col; ctx.fillRect(w * a, barY, w * (b - a), 5);
+  });
+}
+
+function drawBlackBody() {
+  const c = document.getElementById('bbCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const T = +document.getElementById('bbTemp').value;
+  document.getElementById('bbTempVal').textContent = T + ' K';
+  const showC = document.getElementById('bbClassical').checked;
+  const hC = 6.63e-34, kB = 1.38e-23, cL = 3e8;
+  ctx.beginPath();
+  for (let i = 1; i < w - 30; i++) {
+    const lam = (i / (w - 30)) * 2.8e-6;
+    const val = (2 * hC * cL * cL) / (Math.pow(lam, 5) * (Math.exp((hC * cL) / (lam * kB * T)) - 1));
+    const y = h - 22 - Math.min(h - 45, (val / 3.5e13) * (h - 50));
+    i === 1 ? ctx.moveTo(25 + i, y) : ctx.lineTo(25 + i, y);
+  }
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.stroke();
+  if (showC) {
+    ctx.beginPath();
+    for (let i = 12; i < w - 30; i++) {
+      const lam = (i / (w - 30)) * 2.8e-6;
+      const val = (2 * cL * kB * T) / Math.pow(lam, 4);
+      const y = h - 22 - Math.min(h - 45, (val / 3.5e13) * (h - 50));
+      i === 12 ? ctx.moveTo(25 + i, y) : ctx.lineTo(25 + i, y);
+    }
+    ctx.strokeStyle = '#fb7185'; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+function drawHUP() {
+  const c = document.getElementById('hupCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const dx = +document.getElementById('hupDx').value;
+  document.getElementById('hupDxVal').textContent = dx;
+  const dpSpread = 3400 / dx;
+  ctx.beginPath();
+  for (let x = 0; x < w; x++) {
+    const g = Math.exp(-Math.pow((x - w/2) / dx, 2)) * Math.cos((x - w/2) * 0.45 - t * 4);
+    const y = h * 0.42 - g * 42;
+    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px monospace';
+  ctx.fillText(`Δx ~ ${dx}  |  Δp spread ~ ${dpSpread.toFixed(0)} (product ≥ h/4π)`, 14, 22);
+}
+
+function drawPE() {
+  const c = document.getElementById('peCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const lam = +document.getElementById('peLambda').value;
+  const irr = +document.getElementById('peIrr').value;
+  document.getElementById('peLambdaVal').textContent = lam + ' nm';
+  document.getElementById('peIrrVal').textContent = irr;
+  const f = 3e8 / (lam * 1e-9), f0 = 6.5e14;
+  const emitted = f >= f0;
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(28, 35, 16, h - 70);
+  ctx.fillStyle = '#475569'; ctx.fillRect(w - 44, 35, 16, h - 70);
+  const speed = emitted ? Math.min(8, (f - f0) / 1.5e14 + 1.5) : 0;
+  for (let i = 0; i < irr; i++) {
+    const px = 44 + ((t * speed * 35 + i * 70) % (w - 92));
+    const py = 55 + ((i * 37) % (h - 110));
+    ctx.beginPath(); ctx.arc(px, py, emitted ? 4.5 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = emitted ? '#10b981' : '#fb7185'; ctx.fill();
+  }
+  ctx.fillStyle = emitted ? '#a7f3d0' : '#fda4af'; ctx.font = '12px sans-serif';
+  ctx.fillText(emitted ? 'PHOTOELECTRONS EMITTED (f ≥ f₀)' : 'BELOW CUT-OFF (0 electrons)', 65, 22);
+}
+
+function drawCompton() {
+  const c = document.getElementById('comptonCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const th = +document.getElementById('compTheta').value * Math.PI / 180;
+  document.getElementById('compThetaVal').textContent = Math.round(th * 180 / Math.PI) + '°';
+  const cx = w * 0.45, cy = h * 0.5;
+  ctx.beginPath();
+  for (let x = 15; x < cx; x++) {
+    const y = cy + Math.sin(x * 0.25 - t * 6) * 10;
+    x === 15 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath();
+  for (let d = 0; d < w * 0.45; d += 2) {
+    const wave = Math.sin(d * 0.18 - t * 5) * 10;
+    const x = cx + d * Math.cos(th) - wave * Math.sin(th);
+    const y = cy + d * Math.sin(th) + wave * Math.cos(th);
+    d === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fillStyle = '#f5b942'; ctx.fill();
+}
+
+function drawDiffraction() {
+  const c = document.getElementById('diffCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const r = +document.getElementById('diffRatio').value;
+  document.getElementById('diffRatioVal').textContent = r.toFixed(2);
+  const gap = Math.min(90, Math.max(12, r * 18));
+  const wallX = w * 0.35;
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(wallX, 0); ctx.lineTo(wallX, h/2 - gap/2); ctx.moveTo(wallX, h/2 + gap/2); ctx.lineTo(wallX, h); ctx.stroke();
+  const spread = Math.min(1.1, 0.85 / r);
+  for (let k = 1; k <= 5; k++) {
+    const rad = ((t * 28 + k * 28) % 190);
+    ctx.beginPath(); ctx.arc(wallX, h/2, rad, -spread, spread);
+    ctx.strokeStyle = `rgba(56,189,248,${1 - rad/190})`; ctx.lineWidth = 2; ctx.stroke();
+  }
+}
+
+function drawTunnel() {
+  const c = document.getElementById('tunnelCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const bw = +document.getElementById('tunWidth').value;
+  document.getElementById('tunWidthVal').textContent = bw + ' px';
+  const bx = w * 0.52;
+  ctx.fillStyle = 'rgba(245,185,66,0.35)'; ctx.fillRect(bx, 25, bw, h - 50);
+  if (!tunQuantum) {
+    const px = 30 + ((t * 90) % (bx - 45));
+    ctx.beginPath(); ctx.arc(px, h/2, 9, 0, Math.PI * 2); ctx.fillStyle = '#fb7185'; ctx.fill();
+    return;
+  }
+  const decay = Math.exp(-bw / 28);
+  ctx.beginPath();
+  for (let x = 0; x < w; x++) {
+    let amp = 0;
+    if (x < bx) amp = Math.exp(-Math.pow((x - (bx - 75)) / 36, 2)) * Math.cos(x * 0.25 - t * 6);
+    else if (x < bx + bw) amp = decay * Math.exp(-(x - bx) / 22) * Math.cos(x * 0.25 - t * 6);
+    else amp = decay * 0.85 * Math.cos(x * 0.25 - t * 6);
+    const y = h/2 - amp * 52;
+    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; ctx.stroke();
+}
+
+function drawHelix() {
+  const c = document.getElementById('helixCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  const th = +document.getElementById('helixTheta').value * Math.PI / 180;
+  document.getElementById('helixThetaVal').textContent = Math.round(th * 180 / Math.PI) + '°';
+  const q = +document.getElementById('helixQ').value;
+  ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+  for (let y = 35; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(15, y); ctx.lineTo(w - 15, y); ctx.stroke(); }
+  const r = Math.sin(th) * 58, pitch = Math.max(12, Math.cos(th) * 85);
+  ctx.beginPath();
+  for (let i = 0; i <= 260; i++) {
+    const s = i * 0.08;
+    const x = 35 + s * (pitch / (Math.PI * 2));
+    if (x > w - 20) break;
+    const y = h/2 + q * r * Math.sin(s - t * 4);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = q > 0 ? '#10b981' : '#38bdf8'; ctx.lineWidth = 2.4; ctx.stroke();
+}
+
+function drawSolar() {
+  const c = document.getElementById('solarCanvas');
+  const info = setupHiDPI(c); if (!info) return;
+  const { ctx, w, h } = info;
+  ctx.beginPath(); ctx.arc(46, h/2, 26 + flareBoost * 8, 0, Math.PI * 2);
+  ctx.fillStyle = '#f59e0b'; ctx.fill();
+  const count = 18 + Math.round(flareBoost * 18);
+  for (let i = 0; i < count; i++) {
+    const px = 72 + ((t * (110 + flareBoost * 150) + i * 27) % (w - 155));
+    const py = 25 + ((i * 29) % (h - 50));
+    ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#fde68a'; ctx.fill();
+  }
+  const ex = w - 78, ey = h / 2;
+  ctx.beginPath(); ctx.arc(ex, ey, 14, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(ex + 10, ey, 36, 56, 0, Math.PI * 0.5, Math.PI * 1.5);
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; ctx.stroke();
+  flareBoost = Math.max(0, flareBoost - 0.015);
+}
+
+document.getElementById('bohrToggle').onclick = () => bohrWave = !bohrWave;
+document.getElementById('tunMode').onclick = () => tunQuantum = !tunQuantum;
+document.getElementById('flareBtn').onclick = () => flareBoost = 1;
+
+function loop() {
+  t += 0.025;
+  if (document.getElementById('t1').classList.contains('active')) {
+    drawBohr(); drawSpectra(); drawBlackBody(); drawHUP();
+  }
+  if (document.getElementById('t2').classList.contains('active')) {
+    drawPE(); drawCompton(); drawDiffraction(); drawTunnel();
+  }
+  if (document.getElementById('t3').classList.contains('active')) {
+    drawHelix(); drawSolar();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Verified Questions & Answers from ah_cphy_unit2.pdf
+const QA = [
+  ['t1', 'T1 Q1–Q2 (Spectra)', 'n=2→3 absorbs photon (gains energy). n=1 gives UV because larger ΔE → higher f (E=hf).'],
+  ['t1', 'T1 Quiz Q3–Q6', 'Q3: b (angular momentum quantised) · Q4: d (4.22×10⁻³⁴ kg·m²·s⁻¹) · Q5: e (r = nλ/2π) · Q6: a (specific photon energies).'],
+  ['t1', 'T1 End Test Q7–Q13', 'Q7: 4.22×10⁻³⁴ kg·m²·s⁻¹ · Q8: 33.24×10⁻¹⁰ m · Q9: 9.79×10⁻¹¹ m · Q10: 3.19×10⁻¹⁹ J · Q11: 6.24×10⁻⁷ m · Q12: A, C, E · Q13: 2.51×10⁻³² m.'],
+  ['t2', 'T2 Quiz Q1–Q5', 'Q1: a (3.88×10⁻¹⁹ J) · Q2: b (9.85×10¹⁴ Hz) · Q3: d (λ increases) · Q4: a (blue higher E & p) · Q5: c (2.65×10⁻³² kg·m·s⁻¹).'],
+  ['t2', 'T2 Quiz Q6–Q10', 'Q6: a · Q7: d (1.14×10⁻¹⁰ m) · Q8: c (1.7×10⁻²⁷ kg) · Q9: b · Q10: b (shorter λ).'],
+  ['t2', 'T2 End Test Q11–Q20', 'Q11: 5.66×10¹⁴ Hz · Q12: 3.72×10⁻⁶ m · Q13: 1.89×10⁻¹⁹ J · Q14: 1.56×10⁻²⁷ kg·m·s⁻¹ · Q15: 2.21×10⁻²⁷ kg·m·s⁻¹ · Q16: a (proton) · Q17: b (electron) · Q18: 5.78×10⁻²⁴ · Q19: 1.15×10⁻¹⁰ m · Q20: electron, wave, barrier, uncertainty, fusion, transistors.'],
+  ['t3', 'T3 Quiz Q1–Q5', 'Q1: b (equal magnitude, opposite dir) · Q2: c (2.4×10⁻¹³ N) · Q3: e (all of them) · Q4: a (constant speed) · Q5: a (3.16×10⁶ m/s).'],
+  ['t3', 'T3 Quiz Q6–Q9', 'Q6: a ((i) only) · Q7: c (helical along B) · Q8: e (5.69×10⁻⁶ m) · Q9: e (Van Allen belts).'],
+  ['t3', 'T3 End Test Q10–Q16', 'Q10: 2.97×10⁻¹⁶ N · Q11: 7.41×10⁻¹⁵ N, 20.1 mm · Q12: 3.97×10⁻⁸ s · Q13: 2 · Q14: 4.2×10⁻⁴ m, 2.2×10⁻³ m · Q15: B, D, E · Q16: d (plasma).'],
+  ['unit', 'End of Unit 2 Test Q1–Q10', 'Q1: 5.02×10⁻¹⁰ m; 3.17×10⁻³⁴ · Q2: 2.74×10⁻¹² m · Q3: 2, 4, 7 · Q4: 0.40 m/s²; 0.090 m/s · Q5: 0.4 m; 5.1 m/s · Q6: 6 beats · Q7: 9.94×10⁻⁷ m; 6.05 m · Q8: 1.83×10⁻⁶ m · Q9: 673 nm · Q10: 1.22; a (Horizontally).']
+];
+const qaList = document.getElementById('qaList');
+QA.forEach(([topic, title, ans]) => {
+  const div = document.createElement('div');
+  div.className = 'qa-item'; div.dataset.topic = topic;
+  div.innerHTML = `<div class="qa-q">${title}</div><div class="qa-ans">${ans}</div>`;
+  div.onclick = () => div.querySelector('.qa-ans').classList.toggle('show');
+  qaList.appendChild(div);
+});
+document.querySelectorAll('.filter-bar button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.filter-bar button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.filter;
+    document.querySelectorAll('.qa-item').forEach(item => {
+      item.style.display = (f === 'all' || item.dataset.topic === f) ? 'block' : 'none';
+    });
+  };
+});
+
+const GLOSS = [
+  ['Bohr model', 'Allowed orbits with quantised angular momentum nh/2π.'],
+  ['Black body', 'Absorbs and re-emits all wavelengths; standing-wave cavity model.'],
+  ['Wave function', 'Determines probability of finding a particle in a region.'],
+  ['Compton scattering', 'Photon loses energy to recoil electron; wavelength increases.'],
+  ['de Broglie wavelength', 'λ = h/p associated with moving particles.'],
+  ['Magnetic domains', 'Aligned regions in ferromagnetic materials.'],
+  ['Heliosphere / Magnetosphere', 'Solar-wind bubble; planetary cavity deflecting solar plasma.'],
+  ['Van Allen belts', 'Radiation belts trapping charged particles around Earth.'],
+  ['Pitch', 'Axial distance travelled per revolution in helical motion.']
+];
+const gg = document.getElementById('glossaryGrid');
+GLOSS.forEach(([k, v]) => {
+  const d = document.createElement('div');
+  d.className = 'gloss'; d.innerHTML = `<strong>${k}</strong>${v}`;
+  gg.appendChild(d);
+});
+</script>
+</body>
+</html>
